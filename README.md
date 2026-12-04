@@ -1,69 +1,71 @@
-# Sound Lighting Pros — Inventory and Systems Analysis Project
+# Sound Lighting Pros — Systems Analysis and Design
 
-This repository contains a BAIS 3350 Systems Analysis and Design team project for Sound Lighting Pros (SLP). Its purpose is to model and document an event-production business system that connects customers, events, proposals, orders, equipment, workers, fulfillment, and billing, while also showing how a large equipment list can be prepared for database use.
+A BAIS 3350 team project connecting customers, events, proposals, orders, equipment, staffing, delivery, and billing in Microsoft Access. The repository includes the surviving application, project documentation, design references, screenshots, and a targeted Windows repair handoff.
 
-The project highlights team collaboration in a remote setting. Shared database snapshots, portable CSV tables, and an editable workbook give teammates a common source for reviewing changes, checking data, and coordinating work without requiring everyone to use Microsoft Access at the same time. It also assists with real-world development and preparation by practicing requirements analysis, relational data design, inventory organization, validation, documentation, and the limitations that must be resolved before a system is production-ready.
+## Start here
 
-This is coursework and demonstration data, not a deployed business application or verified company inventory.
-
-## Project purpose and learning goals
-
-- Design a relational information system for an event-production company.
-- Separate equipment categories, shared equipment models, and individual equipment items so the data can scale without unnecessary duplication.
-- Connect operational records such as customers, events, proposals, orders, reservations, workers, invoices, payments, and deliveries.
-- Give a remote team reviewable files and repeatable checks for collaborative development.
-- Prepare students for real-world development by documenting assumptions, identifying data-quality gaps, and distinguishing a working prototype from a production system.
-
-## Current database: V2.52
-
-**[Download SLP_DB_V2.52.accdb](https://github.com/Saner108/slp-inventory-demo/raw/refs/heads/main/SLP_DB_V2.52.accdb)**
-
-Open a local working copy in Microsoft Access for Windows. GitHub stores this database file; it does not run the Access application. Preserve a recovery copy before making changes.
-
-The November 4, 2026 read-only inspection found:
-
-- 23 business tables, 198 fields, and 27 relationship paths.
-- 32 forms, seven reports, 13 named business queries, and two standard VBA modules.
-- 700 equipment-item records and 273 shared equipment-model records.
-- Connected saved customer, event, proposal, order, reservation, worker-assignment, invoice, payment, and delivery records.
-
-Compared with the inspected V2.51 snapshot, V2.52 changes 700 equipment barcodes and 699 serial-number values. Numeric keys, relationships, transaction records, accepted prices, saved forms, reports, queries, and VBA are unchanged. The new identifier formats do not establish verified physical asset labels or manufacturer serial numbers.
-
-## Verification and remaining work
-
-Existing-record checks found no orphan foreign keys, checked duplicate-key combinations, equipment/worker overlaps, or source-price mismatches. These are snapshot checks, not tests of future saves or native workflow enforcement.
-
-The earlier V2.51 Windows session verified the startup menu and reproduced a Customer lookup prompt for `DisplayText`. Native V2.52 testing remains pending. Open items include that lookup, consistent settlement accounting, delivery payment enforcement, package component reservations, and report coverage/formatting. Working authentication and role enforcement remain deferred.
-
-The Help-text cleanup has not been applied. No audit history was deleted. This upload is the reviewed, unchanged V2.52 snapshot, not a claim that the system is production-ready, that Deliverable 4 was submitted, or that the training video is complete.
-
-## Repository files
-
-| File | Purpose |
+| File or folder | Purpose |
 |---|---|
-| [SLP_DB_V2.52.accdb](SLP_DB_V2.52.accdb) | Current reviewed Access snapshot |
-| [SLP_DB_V2.accdb](SLP_DB_V2.accdb) | Earlier database version retained for reference |
-| [SLP_Equipment_Inventory_700_Separated.xlsx](SLP_Equipment_Inventory_700_Separated.xlsx) | Original inventory preparation workbook |
-| [data/](data/) | Earlier inventory CSV exports; not synchronized V2.52 exports |
-| [INVENTORY_PREPARATION.md](INVENTORY_PREPARATION.md) | Original inventory documentation and source-data limitations |
+| **[SLP_DB_V3.1.accdb](SLP_DB_V3.1.accdb)** | Current recovery baseline; open a working copy in full Microsoft Access for Windows |
+| [Windows apply instructions](handoff/windows/WINDOWS-APPLY.md) | How to apply the proposed query, validation, Help, and interface changes |
+| [Phase 4 — Word](handoff/windows/SLP_Phase4_Replacement.docx) / [PDF](handoff/windows/SLP_Phase4_Replacement.pdf) / [Markdown](handoff/windows/Phase4-source.md) | Current replacement section for the final report; screenshot capture and native testing remain pending |
+| [TC-01 through TC-12](handoff/windows/TC-01-to-TC-12-worksheet.md) | Acceptance procedures and boundaries; all native cases are currently **Not run** |
+| [Change log](handoff/windows/CHANGELOG.md) | Inspected evidence, proposed repairs, and their limits |
+| [Complete handoff ZIP](downloads/SLP_V3.1_Windows_Handoff.zip) | Original supplied handoff, preserved unchanged; the ZIP does **not** contain the database |
+| [Screenshots](docs/screenshots/README.md) | Ten supplied SLP interface/report images with descriptive filenames |
+| [Case and ERD](docs/reference/README.md) | Assignment source and the editable seven-page design model |
+| [Historical material](archive/README.md) | Earlier Phase 4 documents and database versions |
 
-The older workbook and CSV files document inventory preparation and provide the most transparent way to review the 700-row staging dataset. They are not synchronized V2.52 exports. Do not reimport them over V2.52 transaction data or assume their serial/barcode values match the current database.
+![Sound Lighting Pros main menu](docs/screenshots/main-menu.png)
 
-## Collaboration and development use
+The screenshot is a supplied November 2026 reference, not evidence of a new test run or an applied Windows repair.
 
-The repository is organized so that different contributors can work from the same documented baseline:
+## Current database: V3.1 recovery baseline
 
-1. Use the README and `INVENTORY_PREPARATION.md` to understand scope, assumptions, and known limitations.
-2. Review the workbook or CSV files when checking inventory structure and source values.
-3. Use the Access file for forms, reports, queries, relationships, and business-process review.
-4. Record and verify changes before treating them as part of the shared project baseline.
+The supplied V3.1 file was last modified November 24, 2026. It is the closest surviving copy to the later final database; the missing final file has not been recovered. The database was inspected without saving changes.
 
-This workflow mirrors real development preparation: teams work from shared artifacts, validate dependencies and data quality, communicate known gaps, and avoid treating sample or unverified values as operational truth.
+| Saved content | Count |
+|---|---:|
+| Application tables | 24, including AppSetting |
+| Rows across application tables | 1,102, including four application settings |
+| Forms | 33 |
+| Reports | 10 |
+| Named user queries | 24 |
+| Standard VBA modules | 5 |
+| Equipment items / models / categories | 700 / 273 / 27 |
 
-SHA-256 for the current database:
+The application opens at **Main Menu by design**. Preserve the existing Administration/Login interaction. Proposal approval and creation of its linked pending order are separate steps. Package records remain in the shared equipment catalog. The owner's accepted inventory values, rates, payment links, invoice status labels, and audit history have not been rewritten.
+
+## Application and reports
+
+The saved screens cover customer and event information, proposal revisions and lines, sales orders, equipment categories/models/items, reservations, packages and contents, employees and contractors, assignments, suppliers and outside rentals, delivery milestones, invoices, payments, accounts, audit records, and Help.
+
+The ten saved reports are CustomerBillingSummary, CustomerFeedback, Delivery, EquipmentItem, EquipmentReservation, EquipmentUtilization, Event, Invoice, WorkerAssignment, and InvoiceBalances. Their management uses are described in the [Phase 4 section](handoff/windows/Phase4-source.md#4-reports-and-management-information).
+
+## What is verified and what remains
+
+- The V3.1 source checksum matches the inspected recovery baseline. The supplied handoff's manifest and the duplicate Word document were checked for consistency.
+- Saved records, object inventory, source definitions, and billing arithmetic were inspected. This does not establish VBA compilation, actual screen behavior, or report layout in Access.
+- The files under [Windows-patches](handoff/windows/Windows-patches/) are **unapplied**. They propose a stricter settled-payment query, delivery-save validation, and revised Help text. The instructions also cover package shortcuts and report presentation.
+- **TC-01 through TC-12 have not been run against an updated candidate.** Older reported passes remain historical, not new evidence. Owner/manager override behavior is unresolved in the handoff.
+- The replacement Phase 4 document is a draft with capture instructions rather than embedded screenshots. The combined final report and final requirements traceability matrix are not included in this update.
+
+Use the [recovery status](docs/RECOVERY_STATUS.md) and [Windows handoff](handoff/windows/README.md) when continuing. Keep the original, candidate, and QA database copies separate. Do not run the whole-form or balance-query builders as a shortcut for applying individual repairs.
+
+## Existing inventory preparation files
+
+[SLP_Equipment_Inventory_700_Separated.xlsx](SLP_Equipment_Inventory_700_Separated.xlsx), [data/](data/), and [INVENTORY_PREPARATION.md](INVENTORY_PREPARATION.md) remain unchanged. They describe earlier inventory staging and are **not synchronized V3.1 exports**. Do not import them over current transaction records or assume their barcode/serial values match V3.1.
+
+[SLP_DB_V2.52.accdb](SLP_DB_V2.52.accdb) and [SLP_DB_V2.accdb](SLP_DB_V2.accdb) remain available at their existing paths for reference. The separate older upload branch is not the source for the V3.1 file published here.
+
+## Integrity and provenance
+
+V3.1 is 3,538,944 bytes. Its SHA-256 is:
 
 ```text
-5e02780f688fb85d0bec8817bdfe5263f17f2106cb5c5cf37f3cb24db7cd9e1b
+e3933b1ce3f999149d99fb2364bd223c5a67d9a5e871a07a7fad1552edf12800
 ```
 
-Prepared with AI assistance for inspection, consistency checking, and documentation. Project records are coursework examples and are not evidence of real approvals, payments, signatures, or verified company inventory.
+[SHA256SUMS](SHA256SUMS) records the files added or updated in this recovery upload, except the checksum file itself. The original handoff also has its own [manifest](handoff/windows/MANIFEST.sha256).
+
+This is an academic systems-analysis project using sample records, not a deployed business application or verified operational inventory. AI assisted with inspection, consistency checking, code/document drafting, and project packaging. Proposed changes and static checks are distinguished from executed Access tests; no real payments, approvals, or emails are established by these records.

@@ -1,0 +1,28 @@
+CUSTOMERS AND EVENTS
+• Find or add the customer, then save the contact and billing details.
+• Open Customer events from that customer. Confirm parent name and enter an end after the start.
+
+PROPOSALS AND ORDERS
+• Save the proposal and its lines for the selected event. Verify the revision, quantities, and agreed rates.
+• If a line is a package, use the shared catalog under Equipment. Do not bill the same included items twice.
+• Approve the proposal, then manually create its one linked order in Pending payment.
+
+INVOICES AND PAYMENTS
+• Open the invoices related to the order, then add the invoice lines and review the totals.
+• Record payment on the correct invoice. For Settled, enter the settlement time and provider reference.
+• Confirm the existing order only after the required deposit has settled.
+
+EQUIPMENT AND STAFF
+• From the proposal line, open its related equipment reservations. Select an eligible physical item.
+• For a confirmed reservation, allow at least two hours on each side of the event.
+• Assign active staff from the related event; resolve overlapping assignments before saving.
+
+DELIVERY AND FOLLOW-UP
+• Open Delivery and setup from the order and use the existing delivery record if one was created.
+• Enter the delivery and signature times as they happen; record setup and teardown in the same delivery.
+• Resolve any unpaid balance before marking delivery complete. Record final billing and event feedback.
+
+SAVE AND NAVIGATE
+• Save record before moving on. Undo changes only discards current unsaved edits.
+• A related view uses the selected parent. Show all clears it; reopen the related view to add more child records.
+• Use Administration for the existing management reports. Use Report View on screen and Print Preview before export.

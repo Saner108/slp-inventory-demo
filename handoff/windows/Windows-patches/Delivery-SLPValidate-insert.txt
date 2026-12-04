@@ -1,0 +1,25 @@
+' In modSLPForms.SLPValidate only, insert directly before Case "Payment".
+' Existing declarations, helpers and Form_BeforeUpdate handler are reused.
+        Case "Delivery"
+            If Not IsNull(ValueOf(f, "DeliveredAt")) Then
+                If Not IsNull(ValueOf(f, "SignedAt")) Then
+                    Require CDate(ValueOf(f, "SignedAt")) >= CDate(ValueOf(f, "DeliveredAt")), _
+                        "Signature time cannot be before delivery time."
+                End If
+
+                ' Check a first completion or a change of its order.
+                ' Do not re-block edits to an already delivered, unchanged order.
+                If f.NewRecord Then
+                    status = "CHECK BALANCE"
+                Else
+                    If IsNull(FieldControl(f, "DeliveredAt").OldValue) Then status = "CHECK BALANCE"
+                    If Not SameValue(ValueOf(f, "OrderID"), FieldControl(f, "OrderID").OldValue) Then status = "CHECK BALANCE"
+                End If
+                If status = "CHECK BALANCE" Then
+                    Require Not IsNull(ValueOf(f, "OrderID")), "Choose the linked sales order."
+                    id = CLng(ValueOf(f, "OrderID"))
+                    value = DLookup("BalanceDue", "qryOrderBalance", "OrderID=" & id)
+                    Require Not IsNull(value), "Could not verify the order balance. Check the linked order."
+                    Require CCur(value) <= 0, "This order still has a balance. Record the settled payment before completing delivery."
+                End If
+            End If

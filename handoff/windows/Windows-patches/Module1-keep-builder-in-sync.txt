@@ -1,0 +1,12 @@
+In Module1, inside BuildBalanceQueries, replace just this condition inside
+the VBA string assigning SQL for qryOrderPaid:
+
+    pay.PaymentStatus Not In ('Failed','Refunded','Void')
+
+with:
+
+    pay.PaymentStatus = 'Settled'
+
+Leave the adjacent pay.SettledAt Is Not Null condition intact.
+Do NOT run BuildBalanceQueries: it drops and recreates several saved queries.
+Edit the saved qryOrderPaid in SQL View separately via qryOrderPaid.sql.
